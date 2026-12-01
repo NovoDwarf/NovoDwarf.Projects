@@ -21,16 +21,20 @@ public sealed class DefaultSymbolicLinkService : ISymbolicLinkService
     /// <inheritdoc />
     public IFileSystemEntry? ResolveFileLink(string linkPath, bool returnFinalTarget)
     {
-        FileSystemInfo? target = File.ResolveLinkTarget(linkPath, returnFinalTarget);
+        var target = File.ResolveLinkTarget(linkPath, returnFinalTarget);
 
-        return target is null ? null : new LocalFileSystemEntry(target);
+        return target is null 
+            ? null 
+            : new LocalFileSystemEntry(target);
     }
 
     /// <inheritdoc />
     public IFileSystemEntry? ResolveDirectoryLink(string linkPath, bool returnFinalTarget)
     {
-        FileSystemInfo? target = Directory.ResolveLinkTarget(linkPath, returnFinalTarget);
+        var target = Directory.ResolveLinkTarget(linkPath, returnFinalTarget);
 
-        return target is null ? null : new LocalFileSystemEntry(target);
+        return target is null 
+            ? null 
+            : new LocalFileSystemEntry(target);
     }
 }

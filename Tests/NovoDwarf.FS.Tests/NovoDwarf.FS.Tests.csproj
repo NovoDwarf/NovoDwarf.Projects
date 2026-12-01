@@ -16,4 +16,7 @@
     <ItemGroup>
       <EditorConfigFiles Remove=".editorconfig" />
     </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\Projects\NovoDwarf.FS\NovoDwarf.FS.csproj" />
+    </ItemGroup>
 </Project>
