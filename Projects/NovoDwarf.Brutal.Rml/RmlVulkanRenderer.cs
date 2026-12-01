@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Brutal;
@@ -8,6 +9,7 @@ using NovoDwarf.Rml;
 
 namespace NovoDwarf.Brutal.Rml;
 
+[MustDisposeResource]
 public sealed unsafe class RmlVulkanRenderer : IDisposable
 {
     private sealed class Buffer

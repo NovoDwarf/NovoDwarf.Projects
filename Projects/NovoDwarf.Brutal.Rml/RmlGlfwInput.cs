@@ -1,9 +1,11 @@
+using JetBrains.Annotations;
 using NovoDwarf.Rml;
 using Brutal.GlfwApi;
 using Brutal.Numerics;
 
 namespace NovoDwarf.Brutal.Rml;
 
+[MustDisposeResource]
 public sealed class RmlGlfwInput : IDisposable
 {
     private readonly GlfwWindow _window;
