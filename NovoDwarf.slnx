@@ -16,5 +16,6 @@
     <Folder Name="/Tests/">
         <Project Path="Tests/NovoDwarf.FS.Tests/NovoDwarf.FS.Tests.csproj" />
         <Project Path="Tests/NovoDwarf.LeetCode.Tests/NovoDwarf.LeetCode.Tests.csproj" />
+        <Project Path="Tests/NovoDwarf.Utilities.Tests/NovoDwarf.Utilities.Tests.csproj" />
     </Folder>
 </Solution>
