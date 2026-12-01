@@ -1,4 +1,4 @@
-﻿namespace NovoDwarf.Utilities.Resources;
+namespace NovoDwarf.Utilities.Resources;
 
 /// <summary>
 /// A thread-safe collection of <see cref="IDisposable"/> objects that are disposed
@@ -34,6 +34,11 @@ public sealed class DisposableList : IDisposable
         lock (_lock)
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
+            foreach (var disposable in disposables)
+            {
+                ArgumentNullException.ThrowIfNull(disposable, nameof(disposables));
+            }
+
             _disposables.AddRange(disposables);
         }
     }
@@ -73,8 +78,7 @@ public sealed class DisposableList : IDisposable
     /// <remarks>
     /// Disposable objects are disposed in the order they were added to the list.
     /// If any disposable throws an exception during disposal, it will not prevent
-    /// the remaining disposables from being disposed. The first exception encountered
-    /// will be re-thrown after all disposables have been processed.
+    /// the remaining disposables from being disposed. All exceptions are collected in an <see cref="AggregateException"/> after all disposables have been processed.
     /// </remarks>
     /// <exception cref="AggregateException"></exception>
     public void Dispose()
@@ -97,7 +101,6 @@ public sealed class DisposableList : IDisposable
         {
             try
             {
-                ArgumentNullException.ThrowIfNull(disposable);
                 disposable.Dispose();
             }
             catch (Exception ex)
