@@ -1,8 +1,10 @@
+using JetBrains.Annotations;
 using System.Runtime.Versioning;
 using System.Text;
 
 namespace NovoDwarf.Rml;
 
+[MustDisposeResource]
 public sealed unsafe class RmlContext : IDisposable
 {
     private readonly nint _native;
