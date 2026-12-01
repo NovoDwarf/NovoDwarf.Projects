@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using System.Buffers;
 using Godot;
@@ -5,6 +6,7 @@ using NovoDwarf.Godot.Slang.Utils;
 
 namespace NovoDwarf.Godot.Slang;
 
+[MustDisposeResource]
 public sealed class SlangComputeTask : IDisposable
 {
     private readonly RenderingDevice _rd;

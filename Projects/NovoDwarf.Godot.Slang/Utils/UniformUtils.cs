@@ -11,6 +11,7 @@ internal static class UniformUtils
 			UniformType = RenderingDevice.UniformType.StorageBuffer,
 			Binding = binding
 		};
+		
 		uniform.AddId(rid);
 		return uniform;
 	}

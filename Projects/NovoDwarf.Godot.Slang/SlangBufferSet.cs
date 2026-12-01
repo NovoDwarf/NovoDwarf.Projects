@@ -46,9 +46,14 @@ internal sealed class SlangBufferSet : IDisposable
 
     private bool IsMatch(int width, int height, int paramsCount, float[][] inputs)
     {
-        if (!_paramsBufId.IsValid || !_outputBufId.IsValid || !_uniformSetId.IsValid) return false;
-        if (_width != width || _height != height || _paramsLength != paramsCount) return false;
-        if (_inputBufIds.Length != inputs.Length || _inputLengths.Length != inputs.Length) return false;
+        if (!_paramsBufId.IsValid || !_outputBufId.IsValid || !_uniformSetId.IsValid) 
+            return false;
+      
+        if (_width != width || _height != height || _paramsLength != paramsCount) 
+            return false;
+       
+        if (_inputBufIds.Length != inputs.Length || _inputLengths.Length != inputs.Length)
+            return false;
 
         for (var i = 0; i < inputs.Length; i++)
             if (!_inputBufIds[i].IsValid || _inputLengths[i] != inputs[i].Length)
@@ -115,7 +120,9 @@ internal sealed class SlangBufferSet : IDisposable
     {
         var byteCount = count * sizeof(float);
         var bytes = new byte[byteCount];
+       
         Buffer.BlockCopy(data, 0, bytes, 0, byteCount);
+      
         return _rd.StorageBufferCreate((uint)byteCount, bytes);
     }
 
@@ -123,9 +130,11 @@ internal sealed class SlangBufferSet : IDisposable
     {
         var byteCount = count * sizeof(float);
         var bytes = new byte[byteCount];
+        
         Buffer.BlockCopy(data, 0, bytes, 0, byteCount);
 
         var error = _rd.BufferUpdate(bufferId, 0, (uint)byteCount, bytes);
+       
         if (error != Error.Ok)
             throw new InvalidOperationException($"Buffer upload failed: {error}.");
     }
