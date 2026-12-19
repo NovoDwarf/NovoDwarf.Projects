@@ -1,0 +1,45 @@
+name: Portfolio
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'Projects/NovoDwarf.Portfolio/**'
+      - 'Projects/NovoDwarf.Playground/**'
+      - 'Directory.Build.*'
+      - '.github/workflows/portfolio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Publish standalone site
+        working-directory: Projects/NovoDwarf.Portfolio
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          sed -i "s|<base href=\"/\"|<base href=\"${BASE_PATH%/}/\"|" wwwroot/index.html
+          dotnet publish -c Release -o "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site/wwwroot
+      - uses: actions/deploy-pages@v4
+        id: deployment

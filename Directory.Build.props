@@ -27,7 +27,7 @@
 
     <ItemGroup Condition="'$(MSBuildProjectName)' == 'NovoDwarf.FS' Or '$(MSBuildProjectName)' == 'NovoDwarf.Utilities' Or '$(MSBuildProjectName)' == 'NovoDwarf.Rml' Or '$(MSBuildProjectName)' == 'NovoDwarf.Brutal.Rml' Or '$(MSBuildProjectName)' == 'NovoDwarf.Godot.Slang'">
         <PackageReference Include="Meziantou.Analyzer" Version="3.0.316" PrivateAssets="all" />
-        <PackageReference Include="Roslynator.Analyzers" Version="5.0.1" PrivateAssets="all" />
+        <PackageReference Include="Roslynator.Analyzers" Version="5.1.0" PrivateAssets="all" />
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
         <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="/" />
     </ItemGroup>
@@ -83,4 +83,11 @@
         <Version>$(ReleasePackageVersion)</Version>
     </PropertyGroup>
 
+    <PropertyGroup>
+        <PackageIcon>icon.png</PackageIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory).github/assets/NovoDwarf.Projects.png" Pack="true" PackagePath="icon.png" />
+    </ItemGroup>
 </Project>
