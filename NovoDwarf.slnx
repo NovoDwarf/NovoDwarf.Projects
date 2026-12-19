@@ -9,6 +9,10 @@
     <Folder Name="/Sources/Others/">
         <Project Path="Projects/NovoDwarf.LeetCode.Problems/NovoDwarf.LeetCode.Problems.csproj" />
     </Folder>
+    <Folder Name="/Sources/Portfolio/">
+        <Project Path="Projects/NovoDwarf.Playground/NovoDwarf.Playground.csproj" />
+        <Project Path="Projects/NovoDwarf.Portfolio/NovoDwarf.Portfolio.csproj" />
+    </Folder>
     <Folder Name="/Sources/Shared/">
         <Project Path="Projects/NovoDwarf.FS/NovoDwarf.FS.csproj" />
         <Project Path="Projects/NovoDwarf.Utilities/NovoDwarf.Utilities.csproj" />
