@@ -13,6 +13,8 @@
         <LangVersion>latest</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <NuGetAudit>true</NuGetAudit>
+        <NuGetAuditMode>all</NuGetAuditMode>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(IsPackable)' != 'false'">
@@ -22,6 +24,11 @@
         <PackageProjectUrl>https://github.com/NovoDwarf/NovoDwarf.Projects</PackageProjectUrl>
         <RepositoryUrl>https://github.com/NovoDwarf/NovoDwarf.Projects</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
+        <DebugType>portable</DebugType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <EnablePackageValidation>true</EnablePackageValidation>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
 

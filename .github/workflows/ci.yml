@@ -13,11 +13,11 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.x
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 11.0.x
           dotnet-quality: preview
@@ -25,16 +25,32 @@ jobs:
         shell: bash
         run: |
           for project in NovoDwarf.FS NovoDwarf.Utilities; do
-            dotnet build "Projects/$project/$project.csproj" -c Release -p:GeneratePackageOnBuild=false
-            dotnet test "Tests/$project.Tests/$project.Tests.csproj" -c Release -p:GeneratePackageOnBuild=false --logger "trx;LogFilePrefix=$project" --results-directory "$GITHUB_WORKSPACE/TestResults"
+            dotnet build "Projects/$project/$project.csproj" -c Release -p:GeneratePackageOnBuild=false -p:ContinuousIntegrationBuild=true
+            dotnet test "Tests/$project.Tests/$project.Tests.csproj" -c Release -p:GeneratePackageOnBuild=false -p:ContinuousIntegrationBuild=true --logger "trx;LogFilePrefix=$project" --results-directory "$GITHUB_WORKSPACE/TestResults"
           done
       - name: Build integrations
         shell: bash
         run: |
           for project in NovoDwarf.Rml NovoDwarf.Brutal.Rml NovoDwarf.Godot.Slang; do
-            dotnet build "Projects/$project/$project.csproj" -c Release -p:GeneratePackageOnBuild=false
+            dotnet build "Projects/$project/$project.csproj" -c Release -p:GeneratePackageOnBuild=false -p:ContinuousIntegrationBuild=true
           done
-      - uses: actions/upload-artifact@v4
+      - name: Pack libraries
+        if: github.ref_type != 'tag'
+        shell: bash
+        run: |
+          for project in NovoDwarf.FS NovoDwarf.Utilities NovoDwarf.Rml NovoDwarf.Brutal.Rml NovoDwarf.Godot.Slang; do
+            dotnet pack "Projects/$project/$project.csproj" -c Release --no-build --no-restore -o "$GITHUB_WORKSPACE/packages" -p:GeneratePackageOnBuild=false -p:ContinuousIntegrationBuild=true
+          done
+      - name: Upload packages
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-packages
+          path: |
+            packages/*.nupkg
+            packages/*.snupkg
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: test-results
